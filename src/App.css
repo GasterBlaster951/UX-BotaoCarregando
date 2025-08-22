@@ -19,12 +19,10 @@ body {
 }
 
 /* --- CONTAINER PRINCIPAL (ESTILO CARTÃO) --- */
-/* Container - Opção 2: Aço Escovado Realista */
 .App {
   width: 100%;
   max-width: 420px;
   padding: 2.5rem;
-  /* Gradiente que cria faixas de luz e sombra, simulando aço escovado */
   background: linear-gradient(
     to bottom,
     #f0f0f0 0%,
@@ -74,13 +72,11 @@ body {
 .btn.loading {
   cursor: wait;
   color: rgba(255, 255, 255, 0.85);
-
-  /* A mágica acontece aqui: um gradiente animado */
   background-size: 200% 100%;
   background-image: linear-gradient(
     to right,
     var(--primary-color) 0%,
-    #2c5282 50%, /* Tom intermediário para suavizar a animação */
+    #2c5282 50%,
     var(--primary-color) 100%
   );
   animation: bg-pan 2s linear infinite;
@@ -95,21 +91,73 @@ body {
   }
 }
 
-/* --- MENSAGEM DE SUCESSO --- */
-.success-message {
-  margin-top: 1.5rem;
-  color: var(--success-color);
-  font-weight: 500;
-  animation: fadeInUp 0.5s ease-out;
+/* --- POP-UP NOTIFICATION (TOAST) --- */
+/* (Estilo atualizado para combinar com o contêiner) */
+
+.toast-popup {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  
+  /* Aplicando o mesmo fundo de aço escovado */
+  background: linear-gradient(
+    to bottom,
+    #f0f0f0 0%,
+    #d0d0d0 50%,
+    #f0f0f0 100%
+  );
+  border: 1px solid #999;
+  color: var(--primary-color); /* Alterado para texto escuro para legibilidade */
+  
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+  animation: slideInFromRight 0.5s ease-out forwards, fadeOut 0.5s 2.5s ease-in forwards;
 }
 
-@keyframes fadeInUp {
+.toast-message {
+  margin: 0;
+  padding-right: 20px;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.toast-close-btn {
+  background: none;
+  border: none;
+  color: var(--primary-color); /* Cor do "X" também alterada para escuro */
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.toast-close-btn:hover {
+  opacity: 1;
+}
+
+/* Animações (permanecem as mesmas) */
+@keyframes slideInFromRight {
   from {
+    transform: translateX(110%);
     opacity: 0;
-    transform: translateY(20px);
   }
   to {
+    transform: translateX(0);
     opacity: 1;
-    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(20px);
   }
 }
